@@ -1,8 +1,10 @@
 package com.example;
 
-public class MyArrayList<Character> {
+import java.util.Collection;
+
+public class MyArrayList<T> implements MyList<T> {
     /** Underlying array that stores the ordered elements. length = capacity. */
-    private char[] arr;
+    private T[] arr;
 
     /** Actual size of list. */
     private int size;
@@ -12,21 +14,18 @@ public class MyArrayList<Character> {
      */
     public MyArrayList() {
         size = 0;
-        arr = new char[10];
+        arr = (T[]) new Object[10];
     }
 
     /**
-     * Initialize an ArrayList from an existing array. Double the
-     * capacity of the array.
-     * @param existing
+     * Initialize an ArrayList with defined capacity.
      */
-    public MyArrayList(char[] existing) {
-        size = existing.length;
-
-        arr = new char[existing.length * 2];
-        for (int i = 0; i < existing.length; i++) {
-            arr[i] = existing[i];
+    public MyArrayList(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be >= 1");
         }
+        size = 0;
+        arr = (T[]) new Object[capacity];
     }
 
     public String toString() {
@@ -41,16 +40,18 @@ public class MyArrayList<Character> {
      * Return size of list. O(1)
      * @return size
      */
+    @Override
     public int getSize() {
         return size;
     }
 
     /**
      * Get item at given index. O(1)
-     * @param index
+     * @param index  index indicating item to get
      * @return item or IndexOutOfBoundsException
      */
-    public char get(int index) {
+    @Override
+    public T get(int index) {
         if (index < 0 || index >= size) {
             String msg = String.format("index must be between [0, %d)", size);
             throw new IndexOutOfBoundsException(msg);
@@ -60,16 +61,17 @@ public class MyArrayList<Character> {
 
     /**
      * Remove (and return) item at given index. O(N)
-     * @param index
+     * @param index  index indicating item to get
      * @return item removed at index
      */
-    public char remove(int index) {
+    @Override
+    public T remove(int index) {
         if (index < 0 || index >= size) {
             String msg = String.format("index must be between [0, %d)", size);
             throw new IndexOutOfBoundsException(msg);
         }
 
-        char result = arr[index];
+        T result = arr[index];
 
         for (int i = index; i < size - 1; i++) {
             arr[i] = arr[i+1];
@@ -85,12 +87,13 @@ public class MyArrayList<Character> {
     /**
      * Append/add item to end of list. 
      * Avg case: O(1)
-     * Wors case: O(N)
-     * @param valueToAppend
+     * Worst case: O(N)
+     * @param valueToAppend  item to add to end of list
      */
-    public void append(char valueToAppend) {
+    @Override
+    public void append(T valueToAppend) {
         if (arr.length == size) {
-            char[] arrCopy = new char[arr.length * 2];
+            T[] arrCopy = (T[]) new Object[arr.length * 2];
             for (int i = 0; i < size; i++) {
                 arrCopy[i] = arr[i];
             }
@@ -103,17 +106,18 @@ public class MyArrayList<Character> {
 
     /**
      * Insert item at given index. O(N)
-     * @param valueToInsert
-     * @param index
+     * @param valueToInsert  item to insert into list
+     * @param index  index indicating where to insert
      */
-    public void insert(char valueToInsert, int index) {
+    @Override
+    public void insert(T valueToInsert, int index) {
         if (index < 0 || index > size) {
             String msg = String.format("index must be between [0, %d]", size);
             throw new IndexOutOfBoundsException(msg);
         }
 
         if (arr.length == size) {
-            char[] arrCopy = new char[arr.length * 2];
+            T[] arrCopy = (T[]) new Object[arr.length * 2];
 
             // Up to index, simple copy item-for-item
             for (int i = 0; i < index; i++) {
@@ -139,5 +143,17 @@ public class MyArrayList<Character> {
         }
 
         ++size;
+    }
+
+    void setCapacity(int capacity) {
+        if (capacity < size) {
+            throw new IllegalArgumentException("Capacity can't be less than size");
+        }
+        T[] newArr = (T[]) new Object[capacity];
+        for (int i = 0; i < capacity; i++) {
+            newArr[i] = arr[i];
+        }
+        arr = newArr;
+
     }
 }

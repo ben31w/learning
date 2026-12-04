@@ -1,0 +1,33 @@
+copy-pasted stdout
+
+====Pass variables and references: pointers don't change.====
+----initialization----
+i=10
+----passByVal----
+i=10
+----passByRef----
+i=11
+----passByConstRef----
+i=11
+----passByPtr----
+i=12
+----passByPtrToConst----
+i=12
+----passByConstPtr----
+i=13
+----passByConstPtrToConst----
+i=13
+
+====Pass pointer variables: pointers change.====
+----initialize----
+   i = 10
+  *p = 10
+----passByPtrToPtr----
+   i = 10
+  *p = 21
+----passByRefToPtr----
+   i = 10
+  *p = 31
+----passByRefToConstPtrToConst----
+   i = 10
+  *p = 31
